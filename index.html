@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App Real-Time Fix</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="live-status">
+            <span class="blink-dot"></span>
+            <span id="thoi-gian-cap-nhat">Đang kết nối...</span>
+        </div>
+
+        <select id="chon-dia-diem" onchange="taiDuLieu()">
+            <optgroup label="Văn Lang University">
+                <option value="10.8277,106.7000">Cơ sở 3 (Đặng Thùy Trâm)</option>
+                  <option value="10.8277,106.7000">Cơ sở 2 (Đặng Thùy Trâm)</option>
+                <option value="10.7634,106.6923">Cơ sở 1 (Nguyễn Khắc Nhu)</option>
+            </optgroup>
+            <optgroup label="Thành Phố Hồ Chí Minh">
+                <option value="10.8106,106.7091">Bình Thạnh</option>
+                <option value="10.7756,106.7004">Quận 1</option>
+                <option value="10.7797,106.6896">Quận 3</option>
+                <option value="10.7578,106.7043">Quận 4</option>
+                <option value="10.7540,106.6634">Quận 5</option>
+                <option value="10.7481,106.6357">Quận 6</option>
+                <option value="10.7436,106.7153">Quận 7</option>
+                <option value="10.7240,106.6297">Quận 8</option>
+                <option value="10.7716,106.6696">Quận 10</option>
+                <option value="10.8499,106.7725">TP.Thủ Đức (cũ - Quận 2, Quận 9)</option>
+                <option value="10.8015,106.6586">Tân Bình</option>
+            </optgroup>
+            <optgroup label=" Các Địa Điểm ">
+                <option value="21.0285,105.8542">Hà Nội</option>
+                <option value="11.9404,108.4583">Đà Lạt</option>
+                <option value="16.0544,108.2022">Đà Nẵng</option>
+            </optgroup>
+        </select>
+        <select id="chon-ngay" onchange="doiNgay()"></select>
+
+        <div class="current-weather">
+            <div id="hien-tai-temp" class="temp-big">--°</div>
+            <div id="hien-tai-desc" class="weather-desc">...</div> 
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item"><span>💧 Độ ẩm</span><b id="do-am">--%</b></div>
+            <div class="detail-item"><span>💨 Gió</span><b id="gio">-- km/h</b></div>
+            <div class="detail-item"><span>☔ Mưa</span><b id="mua">--%</b></div>
+            <div class="detail-item"><span>🌇 Lặn</span><b id="lan">--:--</b></div>
+        </div>
+
+        <canvas id="bieuDoNhietDo" class="chart-container"></canvas>
+        <ul id="list-7-ngay" class="daily-list"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
